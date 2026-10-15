@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EyalSec on GitHub: demo apps, tools and status</title>
+<meta name="description" content="Everything EyalSec publishes in the open: two deliberately vulnerable demo apps, open-source tools that read your EyalSec events, the live status page, and the guides.">
+<link rel="canonical" href="https://eyalsec.github.io/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111310">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EyalSec">
+<meta property="og:title" content="EyalSec on GitHub: demo apps, tools and status">
+<meta property="og:description" content="Two deliberately vulnerable demo apps, open-source tools that read your EyalSec events, the live status page, and the guides.">
+<meta property="og:url" content="https://eyalsec.github.io/">
+<meta property="og:image" content="https://eyalsec.github.io/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EyalSec: a secure Python">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@EyalSec">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://eyalsec.com/#org","name":"EyalSec","url":"https://eyalsec.com/","logo":"https://eyalsec.github.io/assets/icon-192.png","email":"sales@eyalsec.com","sameAs":["https://github.com/EyalSec","https://x.com/eyalsec","https://www.linkedin.com/company/eyalsec/"]},
+{"@type":"CollectionPage","@id":"https://eyalsec.github.io/#page","url":"https://eyalsec.github.io/","name":"EyalSec on GitHub","description":"Demo apps, open-source tools, the status page and the guides EyalSec publishes in the open.","publisher":{"@id":"https://eyalsec.com/#org"},"inLanguage":"en",
+"mainEntity":{"@type":"ItemList","itemListElement":[
+{"@type":"ListItem","position":1,"url":"https://github.com/EyalSec/vulnerable-python","name":"vulnerable-python"},
+{"@type":"ListItem","position":2,"url":"https://github.com/EyalSec/vulnerable-javascript","name":"vulnerable-javascript"},
+{"@type":"ListItem","position":3,"url":"https://github.com/EyalSec/eyalsec-cli","name":"eyalsec-cli"},
+{"@type":"ListItem","position":4,"url":"https://github.com/EyalSec/eyalsec-mcp","name":"eyalsec-mcp"},
+{"@type":"ListItem","position":5,"url":"https://github.com/EyalSec/es-python-action","name":"es-python-action"},
+{"@type":"ListItem","position":6,"url":"https://github.com/EyalSec/homebrew-tap","name":"homebrew-tap"},
+{"@type":"ListItem","position":7,"url":"https://github.com/EyalSec/status","name":"status"},
+{"@type":"ListItem","position":8,"url":"https://github.com/EyalSec/es-python","name":"es-python"},
+{"@type":"ListItem","position":9,"url":"https://github.com/EyalSec/es-chromium","name":"es-chromium"}]}}
+]}
+</script>
+<style>
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:300 700;font-display:swap;src:url(/assets/fonts/space-grotesk.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:100 700;font-display:swap;src:url(/assets/fonts/plex-sans.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/plex-mono.woff2) format("woff2")}
+
+:root{
+  --bg:#111310; --panel:#181a15; --line:#2a2c27; --line-2:#3a3d35;
+  --ink:#f2f1ea; --body:#b6b8ad; --dim:#8f9187;
+  --signal:#e8b04b; --alarm:#e06a5f; --good:#8bbf6b;
+  --disp:"Space Grotesk",system-ui,sans-serif;
+  --sans:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --gut:16px; --max:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--body);font:400 1rem/1.62 var(--sans);overflow-x:hidden}
+a{color:var(--ink);text-decoration-color:var(--line-2);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{text-decoration-color:var(--signal)}
+a:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:2px}
+code{font:400 .86em/1.4 var(--mono);color:var(--ink)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:var(--gut);top:8px;background:var(--signal);color:var(--bg);padding:10px 14px;z-index:9}
+
+/* masthead */
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font:600 1.06rem/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.brand svg{width:26px;height:26px;flex:none}
+.nav{display:flex;flex-wrap:wrap;gap:0 4px;margin:0;padding:0;list-style:none}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font:500 .9rem/1 var(--sans);color:var(--body);text-decoration:none}
+.nav a:hover{color:var(--ink)}
+.nav .cta{color:var(--signal)}
+
+/* hero */
+.hero{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;gap:40px}
+.eyebrow{font:400 .78rem/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--signal);margin:0 0 18px}
+h1{font:500 clamp(2.3rem,7.4vw,4.6rem)/1.02 var(--disp);letter-spacing:-.025em;color:var(--ink);margin:0 0 24px;max-width:14ch}
+.lede{font-size:1.1rem;line-height:1.6;max-width:58ch;margin:0}
+.lede strong{color:var(--ink);font-weight:500}
+
+.start{border:1px solid var(--line);background:var(--panel);align-self:start}
+.start h2{font:400 .78rem/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0;padding:16px 20px;border-bottom:1px solid var(--line)}
+.start ol{list-style:none;margin:0;padding:0}
+.start li{border-bottom:1px solid var(--line)}
+.start li:last-child{border-bottom:0}
+.start a{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 20px;text-decoration:none;min-height:44px}
+.start a:hover{background:#1d1f19}
+.start .q{grid-column:1;font:400 .86rem/1.4 var(--sans);color:var(--dim)}
+.start .a{grid-column:1;font:500 1.02rem/1.35 var(--disp);color:var(--ink)}
+.start .arr{grid-column:2;grid-row:1 / span 2;align-self:center;color:var(--signal);font-family:var(--mono)}
+
+/* sections */
+.sec{padding:52px 0;border-bottom:1px solid var(--line)}
+.sec .wrap{display:grid;gap:22px}
+.sec-head h2{font:500 1.7rem/1.15 var(--disp);letter-spacing:-.01em;color:var(--ink);margin:0 0 10px}
+.sec-head p{margin:0;max-width:46ch;font-size:.97rem}
+.sec-head .eyebrow{margin-bottom:12px}
+
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.item{padding:24px 0;border-bottom:1px solid var(--line);display:grid;gap:10px}
+.item h3{margin:0;font:500 1.35rem/1.2 var(--disp);letter-spacing:-.005em}
+.item h3 a{color:var(--ink);text-decoration:none}
+.item h3 a:hover{color:var(--signal)}
+.item p{margin:0;max-width:64ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;list-style:none;font:400 .8rem/1.4 var(--mono);color:var(--dim)}
+.meta li{white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px;margin:2px 0 0;padding:0;list-style:none}
+.links a{display:inline-flex;align-items:center;min-height:44px;font:500 .93rem/1 var(--sans);color:var(--signal);text-decoration:none}
+.links a::after{content:"\2197";margin-left:6px;font-size:.8em;opacity:.8}
+.links a:hover{text-decoration:underline;text-decoration-color:var(--signal)}
+.cmd{display:block;max-width:100%;overflow-x:auto;background:var(--panel);border:1px solid var(--line);padding:10px 14px;font:400 .86rem/1.5 var(--mono);color:var(--ink);white-space:pre}
+.cmd::before{content:"$ ";color:var(--dim)}
+.cmd.yaml::before{content:none}
+.warn{font-size:.9rem;color:var(--dim)}
+.warn b{color:var(--alarm);font-weight:500}
+
+/* status */
+.status{border:1px solid var(--line);background:var(--panel)}
+.status-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.status-row:last-child{border-bottom:0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line-2)}
+.up .dot{background:var(--good)}
+.down .dot{background:var(--alarm)}
+.status-row .name{color:var(--ink);font:500 1rem/1.3 var(--disp)}
+.status-row .state{font:400 .8rem/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.up .state{color:var(--good)}
+.down .state{color:var(--alarm)}
+.status-note{margin:12px 0 0;font-size:.88rem;color:var(--dim)}
+
+/* reading list */
+.read{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.read li{border-bottom:1px solid var(--line)}
+.read a{display:grid;gap:4px;padding:18px 0;text-decoration:none;min-height:44px}
+.read .t{font:500 1.12rem/1.3 var(--disp);color:var(--ink)}
+.read a:hover .t{color:var(--signal)}
+.read .d{font-size:.94rem;color:var(--body)}
+.read .u{font:400 .78rem/1.3 var(--mono);color:var(--dim)}
+
+#more[hidden]{display:none}
+
+/* footer */
+.foot{padding:40px 0 56px;font-size:.9rem;color:var(--dim)}
+.foot .wrap{display:grid;gap:22px}
+.foot p{margin:0;max-width:70ch}
+.foot .links a{color:var(--body)}
+.foot .links a::after{content:none}
+.foot .fine{font-size:.8rem}
+
+@media (min-width:720px){
+  :root{--gut:32px}
+  .hero{padding:88px 0 64px}
+  .read{grid-template-columns:1fr 1fr;column-gap:40px}
+}
+@media (min-width:980px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr) 360px;gap:72px;align-items:end}
+  .sec .wrap{grid-template-columns:300px minmax(0,1fr);gap:64px}
+  .sec-head{position:sticky;top:24px;align-self:start}
+  .item{grid-template-columns:minmax(0,1fr);padding:28px 0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .start a,.item h3 a,.read .t{transition:color .15s ease,background-color .15s ease}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://eyalsec.com" aria-label="EyalSec, go to eyalsec.com">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="56" fill="#181a15"/><rect x="150" y="300" width="54" height="112" rx="9" fill="#e8b04b"/><rect x="229" y="222" width="54" height="190" rx="9" fill="#e8b04b"/><rect x="308" y="144" width="54" height="268" rx="9" fill="#e8b04b"/></svg>
+      EyalSec
+    </a>
+    <nav aria-label="EyalSec">
+      <ul class="nav">
+        <li><a href="https://eyalsec.com/docs">Docs</a></li>
+        <li><a href="https://eyalsec.com/research">Research</a></li>
+        <li><a href="https://eyalsec.github.io/status/">Status</a></li>
+        <li><a href="https://github.com/EyalSec">GitHub</a></li>
+        <li><a class="cta" href="https://eyalsec.com/contact">Book a live demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">github.com/EyalSec</p>
+      <h1 id="h1">The open side of EyalSec</h1>
+      <p class="lede">EyalSec follows untrusted data through your running program and reports when it reaches a <strong>SQL query, a shell command, a deserializer or a file path</strong>. This page lists everything around it you can read, run or fork today: two deliberately vulnerable demo apps, open-source tools that read your events, the live status page, and the guides.</p>
+    </div>
+    <aside class="start" aria-labelledby="start-h">
+      <h2 id="start-h">Where to start</h2>
+      <ol>
+        <li><a href="https://eyalsec.github.io/vulnerable-javascript/catalog.html"><span class="q">Curious what a flow looks like?</span><span class="a">Walk the demo app's 21 DOM-XSS flows</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="#tools"><span class="q">Already have an account?</span><span class="a">Read your events from a terminal, CI or your assistant</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="#status"><span class="q">Something not working?</span><span class="a">See the live status</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="https://eyalsec.com/contact"><span class="q">Want it on your own code?</span><span class="a">Book a live demo</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+      </ol>
+    </aside>
+  </div>
+</section>
+
+<section class="sec" id="demos" aria-labelledby="demos-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Demo targets</p>
+      <h2 id="demos-h">Apps built to be attacked</h2>
+      <p>Each one is insecure on purpose, so you can watch a real flow from the place untrusted data enters to the operation that uses it.</p>
+    </div>
+    <ul class="list">
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/vulnerable-python">vulnerable-python</a></h3>
+        <p>A deliberately vulnerable Flask app. Each endpoint wires one source of untrusted data into one risky operation: SQL, shell commands, file paths, SSRF and more. Under your normal Python it is quietly exploitable; run the same unchanged file under es-python and every attack that reaches a sink is reported.</p>
+        <p class="warn"><b>Lab only.</b> Run it on an isolated machine you control, never on the internet.</p>
+        <ul class="meta" aria-label="Details"><li>Python</li><li>MIT</li></ul>
+        <ul class="links"><li><a href="https://github.com/EyalSec/vulnerable-python">Repository</a></li></ul>
+      </li>
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/vulnerable-javascript">vulnerable-javascript</a></h3>
+        <p>Northwind Retail Analytics, a deliberately vulnerable retail dashboard and the demonstration target for es-chromium. It carries 21 DOM-XSS flows across 8 sources and 18 sinks, each reachable from one URL, and every flaw sits inside a feature with a reason to exist. It is static, with no backend and nothing to steal.</p>
+        <ul class="meta" aria-label="Details"><li>JavaScript</li><li>MIT</li><li>Live on this domain</li></ul>
+        <ul class="links">
+          <li><a href="https://eyalsec.github.io/vulnerable-javascript/">Open the live app</a></li>
+          <li><a href="https://eyalsec.github.io/vulnerable-javascript/catalog.html">Flow catalogue</a></li>
+          <li><a href="https://github.com/EyalSec/vulnerable-javascript">Repository</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="tools" aria-labelledby="tools-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Open-source tools</p>
+      <h2 id="tools-h">Your events, where you already work</h2>
+      <p>Keep the terminal, the CI and the assistant you rely on. These add EyalSec next to them through the <a href="https://eyalsec.com/docs/api">EyalSec API</a> and an API key from your dashboard. All MIT licensed.</p>
+    </div>
+    <ul class="list">
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/eyalsec-cli">eyalsec-cli</a></h3>
+        <p>List, search and export your events as CSV or JSON, show one event's full detail, and list your machines and runs, from a terminal, a cron job or a CI step. It only reads, so a read-only key is all it needs.</p>
+        <code class="cmd">brew install eyalsec/tap/eyalsec-cli</code>
+        <ul class="meta" aria-label="Details"><li>Go</li><li>MIT</li><li>Linux, macOS, Windows</li><li>.deb, .rpm, Homebrew</li></ul>
+        <ul class="links">
+          <li><a href="https://github.com/EyalSec/eyalsec-cli">Repository</a></li>
+          <li><a href="https://github.com/EyalSec/eyalsec-cli/releases/latest">Latest release</a></li>
+        </ul>
+      </li>
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/eyalsec-mcp">eyalsec-mcp</a></h3>
+        <p>Ask Claude, Cursor or any MCP client about your account in plain words, such as "what critical events came in since Monday?", and let the assistant you already use for code review help you triage. Read access to your events, machines, runs and rules.</p>
+        <code class="cmd">uvx eyalsec-mcp</code>
+        <ul class="meta" aria-label="Details"><li>Python</li><li>MIT</li><li>PyPI</li></ul>
+        <ul class="links">
+          <li><a href="https://github.com/EyalSec/eyalsec-mcp">Repository</a></li>
+          <li><a href="https://pypi.org/project/eyalsec-mcp/">PyPI</a></li>
+        </ul>
+      </li>
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/es-python-action">es-python-action</a></h3>
+        <p>Run your test suite under es-python in GitHub Actions. Every injection flow your tests reach is summarised on the run's page, and the job fails at the severity you choose. One step, added after your dependencies install.</p>
+        <code class="cmd yaml">- uses: EyalSec/es-python-action@v1</code>
+        <ul class="meta" aria-label="Details"><li>GitHub Action</li><li>MIT</li><li>Linux runners</li></ul>
+        <ul class="links"><li><a href="https://github.com/EyalSec/es-python-action">Repository</a></li></ul>
+      </li>
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/homebrew-tap">homebrew-tap</a></h3>
+        <p>Homebrew formulae for EyalSec's open-source tools on macOS and Linux. Each formula installs the binaries from the tool's own release, and the tap's CI installs and tests every formula before you do.</p>
+        <ul class="meta" aria-label="Details"><li>Ruby</li><li>MIT</li></ul>
+        <ul class="links"><li><a href="https://github.com/EyalSec/homebrew-tap">Repository</a></li></ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="status" aria-labelledby="status-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Status</p>
+      <h2 id="status-h">Is it us?</h2>
+      <p>The website, the dashboard and API, and the documentation are checked every five minutes, and every result is committed to a public repository you can audit.</p>
+    </div>
+    <div>
+      <div class="status" id="status-board" aria-live="polite">
+        <div class="status-row" data-slug="website"><span class="dot"></span><span class="name">Website</span><span class="state">See status page</span></div>
+        <div class="status-row" data-slug="dashboard-and-api"><span class="dot"></span><span class="name">Dashboard and API</span><span class="state">See status page</span></div>
+        <div class="status-row" data-slug="documentation"><span class="dot"></span><span class="name">Documentation</span><span class="state">See status page</span></div>
+      </div>
+      <p class="status-note" id="status-note">From the latest check in <a href="https://github.com/EyalSec/status">EyalSec/status</a>.</p>
+      <ul class="links">
+        <li><a href="https://eyalsec.github.io/status/">Open the status page</a></li>
+        <li><a href="https://github.com/EyalSec/status/issues?q=label%3Astatus">Incident history</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="products" aria-labelledby="products-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Products</p>
+      <h2 id="products-h">What each one catches</h2>
+      <p>The product pages on GitHub hold worked examples of what each one reports, and Discussions for your questions. Access starts with a live demo on your own code.</p>
+    </div>
+    <ul class="list">
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/es-python">es-python</a></h3>
+        <p>The EyalSec Python runtime. Run your existing Django, Flask or FastAPI app through it unchanged, and it reports or blocks untrusted data reaching SQL queries, shell commands, deserializers, file paths and dynamic imports. Linux, x86_64 and aarch64, Python 3.9 to 3.14.</p>
+        <ul class="links">
+          <li><a href="https://github.com/EyalSec/es-python">Product page</a></li>
+          <li><a href="https://github.com/EyalSec/es-python/discussions">Discussions</a></li>
+          <li><a href="https://es-python.readthedocs.io/">User guide</a></li>
+          <li><a href="https://github.com/EyalSec/es-python-docs">Guide source</a></li>
+        </ul>
+      </li>
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/es-chromium">es-chromium</a></h3>
+        <p>The EyalSec browser for security testing. Browse the web app you are testing and it reports the DOM-XSS flows that really happened in the page: the source, the sink and the attacker-controlled characters. Built for penetration testers and AppSec teams. Linux x86_64.</p>
+        <ul class="links">
+          <li><a href="https://github.com/EyalSec/es-chromium">Product page</a></li>
+          <li><a href="https://github.com/EyalSec/es-chromium/discussions">Discussions</a></li>
+          <li><a href="https://eyalsec.com/docs/es-chromium">Guide</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="more" hidden aria-labelledby="more-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Also on GitHub</p>
+      <h2 id="more-h">Newer repositories</h2>
+      <p>Public repositories added to EyalSec since this page was last updated, listed straight from GitHub.</p>
+    </div>
+    <ul class="list" id="more-list"></ul>
+  </div>
+</section>
+
+<section class="sec" id="read" aria-labelledby="read-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Read</p>
+      <h2 id="read-h">Guides and research</h2>
+      <p>How to install, run and tune EyalSec, and write-ups on the injection classes it reports.</p>
+    </div>
+    <ul class="read">
+      <li><a href="https://eyalsec.com/docs"><span class="t">Documentation</span><span class="d">Install, run, read events, configure rules, and the API.</span><span class="u">eyalsec.com/docs</span></a></li>
+      <li><a href="https://eyalsec.com/research"><span class="t">Research</span><span class="d">Write-ups on Python injection and runtime detection.</span><span class="u">eyalsec.com/research</span></a></li>
+      <li><a href="https://es-python.readthedocs.io/"><span class="t">es-python user guide</span><span class="d">The es-python chapters of the guide, on Read the Docs.</span><span class="u">es-python.readthedocs.io</span></a></li>
+      <li><a href="https://eyalsec.com/security"><span class="t">Security model</span><span class="d">What leaves your machine, and how it is protected.</span><span class="u">eyalsec.com/security</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="community" aria-labelledby="community-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Community</p>
+      <h2 id="community-h">Questions, reports and contributions</h2>
+      <p>Thank you for every issue, question and fix. Here is where each one goes.</p>
+    </div>
+    <ul class="read">
+      <li><a href="https://github.com/EyalSec/es-python/discussions"><span class="t">Ask a question</span><span class="d">Discussions on the es-python and es-chromium pages.</span><span class="u">github.com/EyalSec/es-python/discussions</span></a></li>
+      <li><a href="https://eyalsec.com/legal/vulnerability-disclosure"><span class="t">Report a vulnerability</span><span class="d">security@eyalsec.com, under our disclosure policy.</span><span class="u">eyalsec.com/legal/vulnerability-disclosure</span></a></li>
+      <li><a href="https://github.com/EyalSec/.github/blob/main/CONTRIBUTING.md"><span class="t">Contribute</span><span class="d">How issues and pull requests are handled across EyalSec repositories.</span><span class="u">EyalSec/.github</span></a></li>
+      <li><a href="mailto:support@eyalsec.com"><span class="t">Get help with your account</span><span class="d">support@eyalsec.com, for anything about a machine or an event.</span><span class="u">support@eyalsec.com</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <ul class="links" aria-label="EyalSec">
+      <li><a href="https://eyalsec.com">eyalsec.com</a></li>
+      <li><a href="https://eyalsec.com/pricing">Pricing</a></li>
+      <li><a href="https://eyalsec.com/contact">Book a live demo</a></li>
+      <li><a href="https://x.com/eyalsec">X</a></li>
+      <li><a href="https://www.linkedin.com/company/eyalsec/">LinkedIn</a></li>
+      <li><a href="https://github.com/EyalSec/eyalsec.github.io">Source of this page</a></li>
+    </ul>
+    <p>EyalSec has no free tier and no trial. Pricing is metered per machine and per detection, and access starts with a live demo.</p>
+    <p class="fine">Python is a trademark of the Python Software Foundation. EyalSec is not affiliated with or endorsed by the PSF. Fonts: Space Grotesk and IBM Plex, under the SIL Open Font License.</p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

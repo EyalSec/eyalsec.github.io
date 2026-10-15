@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" viewBox="0 0 512 512">
+  <title>EyalSec</title>
+  <rect width="512" height="512" fill="#111310"/>
+  <rect x="150" y="300" width="54" height="112" rx="9" fill="#e8b04b"/>
+  <rect x="229" y="222" width="54" height="190" rx="9" fill="#e8b04b"/>
+  <rect x="308" y="144" width="54" height="268" rx="9" fill="#e8b04b"/>
+</svg>
