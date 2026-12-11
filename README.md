@@ -10,8 +10,10 @@ page, and the guides.
 
 EyalSec follows untrusted data through your running program and reports when
 it reaches a SQL query, a shell command, a deserializer or a file path. If you
-are looking for the product itself, start at [eyalsec.com](https://eyalsec.com)
-or [book a live demo](https://eyalsec.com/contact).
+are looking for the product itself, create your account at
+[eyalsec.com](https://eyalsec.com/register). Your first month is free, and you
+add machines with no card. To write to us, use
+[Contact](https://eyalsec.com/contact).
 
 ## What is here
 
