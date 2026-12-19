@@ -24,6 +24,7 @@ One static page and nothing to build:
 | `index.html` | The page, with its CSS inline so it renders in one request |
 | `assets/site.js` | Optional extras: the live status board, read from [EyalSec/status](https://github.com/EyalSec/status), and any public repository added since the page was last edited, read from the GitHub API. Without it the page is complete. |
 | `assets/fonts/` | Space Grotesk and IBM Plex, served from this site so the page makes no third-party requests for them |
+| `llms.txt` | The same index as plain text, for language models |
 | `404.html` | The not-found page for this domain |
 
 `eyalsec.github.io/status/` and `eyalsec.github.io/vulnerable-javascript/` are

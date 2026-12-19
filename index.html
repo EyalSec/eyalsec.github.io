@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EyalSec on GitHub: demo apps, tools and status</title>
 <meta name="description" content="Everything EyalSec publishes in the open: two deliberately vulnerable demo apps, open-source tools that read your EyalSec events, the live status page, and the guides.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="https://eyalsec.github.io/">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -27,8 +28,8 @@
 <link rel="preload" href="/assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://eyalsec.com/#org","name":"EyalSec","url":"https://eyalsec.com/","logo":"https://eyalsec.github.io/assets/icon-192.png","email":"sales@eyalsec.com","sameAs":["https://github.com/EyalSec","https://x.com/eyalsec","https://www.linkedin.com/company/eyalsec/"]},
-{"@type":"CollectionPage","@id":"https://eyalsec.github.io/#page","url":"https://eyalsec.github.io/","name":"EyalSec on GitHub","description":"Demo apps, open-source tools, the status page and the guides EyalSec publishes in the open.","publisher":{"@id":"https://eyalsec.com/#org"},"inLanguage":"en",
+{"@type":"Organization","@id":"https://eyalsec.com/#organization","name":"EyalSec","url":"https://eyalsec.com/","logo":"https://eyalsec.github.io/assets/icon-192.png","email":"sales@eyalsec.com","sameAs":["https://github.com/EyalSec","https://x.com/eyalsec","https://www.linkedin.com/company/eyalsec/","https://bsky.app/profile/eyalsec.com","https://www.youtube.com/@EyalSec","https://www.instagram.com/eyalsec/","https://www.threads.com/@eyalsec"]},
+{"@type":"CollectionPage","@id":"https://eyalsec.github.io/#page","url":"https://eyalsec.github.io/","name":"EyalSec on GitHub","description":"Demo apps, open-source tools, the status page and the guides EyalSec publishes in the open.","publisher":{"@id":"https://eyalsec.com/#organization"},"inLanguage":"en",
 "mainEntity":{"@type":"ItemList","itemListElement":[
 {"@type":"ListItem","position":1,"url":"https://github.com/EyalSec/vulnerable-python","name":"vulnerable-python"},
 {"@type":"ListItem","position":2,"url":"https://github.com/EyalSec/vulnerable-javascript","name":"vulnerable-javascript"},
@@ -38,7 +39,23 @@
 {"@type":"ListItem","position":6,"url":"https://github.com/EyalSec/homebrew-tap","name":"homebrew-tap"},
 {"@type":"ListItem","position":7,"url":"https://github.com/EyalSec/status","name":"status"},
 {"@type":"ListItem","position":8,"url":"https://github.com/EyalSec/es-python","name":"es-python"},
-{"@type":"ListItem","position":9,"url":"https://github.com/EyalSec/es-chromium","name":"es-chromium"}]}}
+{"@type":"ListItem","position":9,"url":"https://github.com/EyalSec/es-chromium","name":"es-chromium"},
+{"@type":"ListItem","position":10,"url":"https://github.com/EyalSec/eyalsec-guard","name":"eyalsec-guard"},
+{"@type":"ListItem","position":11,"url":"https://github.com/EyalSec/langchain-eyalsec","name":"langchain-eyalsec"},
+{"@type":"ListItem","position":12,"url":"https://github.com/EyalSec/eyalsec-forward","name":"eyalsec-forward"},
+{"@type":"ListItem","position":13,"url":"https://github.com/EyalSec/semgrep-rules","name":"semgrep-rules"},
+{"@type":"ListItem","position":14,"url":"https://github.com/EyalSec/eyalsec-python","name":"eyalsec-python"},
+{"@type":"ListItem","position":15,"url":"https://github.com/EyalSec/eyalsec-js","name":"eyalsec-js"},
+{"@type":"ListItem","position":16,"url":"https://github.com/EyalSec/vscode-eyalsec","name":"vscode-eyalsec"},
+{"@type":"ListItem","position":17,"url":"https://github.com/EyalSec/python-security-cookbook","name":"python-security-cookbook"},
+{"@type":"ListItem","position":18,"url":"https://github.com/EyalSec/python-web-security-examples","name":"python-web-security-examples"},
+{"@type":"ListItem","position":19,"url":"https://github.com/EyalSec/python-ai-agent-security-examples","name":"python-ai-agent-security-examples"},
+{"@type":"ListItem","position":20,"url":"https://github.com/EyalSec/awesome-python-security","name":"awesome-python-security"},
+{"@type":"ListItem","position":21,"url":"https://github.com/EyalSec/ansible-collection-es-python","name":"ansible-collection-es-python"},
+{"@type":"ListItem","position":22,"url":"https://github.com/EyalSec/terraform-cloudinit-es-python","name":"terraform-cloudinit-es-python"},
+{"@type":"ListItem","position":23,"url":"https://github.com/EyalSec/helm-charts","name":"helm-charts"},
+{"@type":"ListItem","position":24,"url":"https://github.com/EyalSec/puppet-es_python","name":"puppet-es_python"},
+{"@type":"ListItem","position":25,"url":"https://github.com/EyalSec/chef-es-python","name":"chef-es-python"}]}}
 ]}
 </script>
 <style>
@@ -278,6 +295,130 @@ h1{font:500 clamp(2.3rem,7.4vw,4.6rem)/1.02 var(--disp);letter-spacing:-.025em;c
         <p>Homebrew formulae for EyalSec's open-source tools on macOS and Linux. Each formula installs the binaries from the tool's own release, and the tap's CI installs and tests every formula before you do.</p>
         <ul class="meta" aria-label="Details"><li>Ruby</li><li>MIT</li></ul>
         <ul class="links"><li><a href="https://github.com/EyalSec/homebrew-tap">Repository</a></li></ul>
+      </li>
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/eyalsec-guard">eyalsec-guard</a></h3>
+        <p>Report or block shell commands, <code>eval</code> and <code>exec</code>, pickle loads and network connections in any running Python program, with the line of code that did it. Pure Python, built on audit hooks, no account needed.</p>
+        <code class="cmd">pip install eyalsec-guard</code>
+        <ul class="meta" aria-label="Details"><li>Python</li><li>MIT</li><li>PyPI</li></ul>
+        <ul class="links"><li><a href="https://github.com/EyalSec/eyalsec-guard">Repository</a></li><li><a href="https://eyalsec.com/docs/eyalsec-guard">Guide</a></li></ul>
+      </li>
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/langchain-eyalsec">langchain-eyalsec</a></h3>
+        <p>The same guard for LangChain and LangGraph: an agent tool call that reaches a shell, an <code>eval</code>, a pickle or a host you did not allow is reported or stopped.</p>
+        <code class="cmd">pip install langchain-eyalsec</code>
+        <ul class="meta" aria-label="Details"><li>Python</li><li>MIT</li><li>PyPI</li></ul>
+        <ul class="links"><li><a href="https://github.com/EyalSec/langchain-eyalsec">Repository</a></li><li><a href="https://eyalsec.com/docs/secure-python-ai-agents">Guide</a></li></ul>
+      </li>
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/eyalsec-forward">eyalsec-forward</a></h3>
+        <p>Send your es-python events to OpenTelemetry, Datadog, Sentry, Splunk, Elasticsearch, syslog or a webhook, next to the alerts your team already watches.</p>
+        <code class="cmd">pip install eyalsec-forward</code>
+        <ul class="meta" aria-label="Details"><li>Python</li><li>MIT</li><li>PyPI</li></ul>
+        <ul class="links"><li><a href="https://github.com/EyalSec/eyalsec-forward">Repository</a></li><li><a href="https://eyalsec.com/docs/event-forwarding">Guide</a></li></ul>
+      </li>
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/semgrep-rules">semgrep-rules</a></h3>
+        <p>Semgrep rules for request data reaching SQL, shell commands, deserializers, file paths and outbound URLs in Django, Flask and FastAPI.</p>
+        <ul class="meta" aria-label="Details"><li>Semgrep</li><li>MIT</li></ul>
+        <ul class="links"><li><a href="https://github.com/EyalSec/semgrep-rules">Repository</a></li><li><a href="https://eyalsec.com/docs/confirm-semgrep-codeql-findings">Confirm a finding</a></li></ul>
+      </li>
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/eyalsec-python">eyalsec-python</a></h3>
+        <p>Typed Python client for the EyalSec API, sync and async: events, machines, runs, rules and labels.</p>
+        <ul class="meta" aria-label="Details"><li>Python</li><li>MIT</li><li>PyPI</li></ul>
+        <ul class="links"><li><a href="https://github.com/EyalSec/eyalsec-python">Repository</a></li><li><a href="https://eyalsec.readthedocs.io/">Documentation</a></li></ul>
+      </li>
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/eyalsec-js">eyalsec-js</a></h3>
+        <p>Typed JavaScript and TypeScript client for the same API.</p>
+        <ul class="meta" aria-label="Details"><li>TypeScript</li><li>MIT</li></ul>
+        <ul class="links"><li><a href="https://github.com/EyalSec/eyalsec-js">Repository</a></li><li><a href="https://eyalsec.com/docs/api">API guide</a></li></ul>
+      </li>
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/vscode-eyalsec">vscode-eyalsec</a></h3>
+        <p>Your events in a VS Code side panel, with the source, the sink and a jump to the line in your workspace.</p>
+        <ul class="meta" aria-label="Details"><li>VS Code</li><li>MIT</li></ul>
+        <ul class="links"><li><a href="https://github.com/EyalSec/vscode-eyalsec">Repository</a></li></ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="learn" aria-labelledby="learn-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Learn by running</p>
+      <h2 id="learn-h">Vulnerable code, fixed code, and the attack</h2>
+      <p>Each repository runs on your laptop. Read the bug, run the attack, then read the fix.</p>
+    </div>
+    <ul class="list">
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/python-security-cookbook">python-security-cookbook</a></h3>
+        <p>Twenty recipes for the common Python vulnerabilities: SQL and command injection, path traversal, SSRF, pickle, templates and YAML. Vulnerable and fixed, with tests that run the attack.</p>
+        <ul class="meta" aria-label="Details"><li>Python</li><li>MIT</li></ul>
+        <ul class="links"><li><a href="https://github.com/EyalSec/python-security-cookbook">Repository</a></li><li><a href="https://eyalsec.com/docs/python-security-guides">Guides</a></li></ul>
+      </li>
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/python-web-security-examples">python-web-security-examples</a></h3>
+        <p>The same bugs inside small Django, Flask and FastAPI applications, with pytest suites and a Kubernetes deployment example.</p>
+        <ul class="meta" aria-label="Details"><li>Python</li><li>MIT</li></ul>
+        <ul class="links"><li><a href="https://github.com/EyalSec/python-web-security-examples">Repository</a></li></ul>
+      </li>
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/python-ai-agent-security-examples">python-ai-agent-security-examples</a></h3>
+        <p>A LangChain agent, a RAG pipeline and an MCP server, each with a prompt injection that is stopped at the operation.</p>
+        <ul class="meta" aria-label="Details"><li>Python</li><li>MIT</li></ul>
+        <ul class="links"><li><a href="https://github.com/EyalSec/python-ai-agent-security-examples">Repository</a></li><li><a href="https://eyalsec.com/docs/secure-python-ai-agents">Guide</a></li></ul>
+      </li>
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/awesome-python-security">awesome-python-security</a></h3>
+        <p>A curated list of tools and guides for protecting Python code, by the job each one does.</p>
+        <ul class="meta" aria-label="Details"><li>List</li><li>CC0</li></ul>
+        <ul class="links"><li><a href="https://github.com/EyalSec/awesome-python-security">Repository</a></li></ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="install" aria-labelledby="install-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Install at scale</p>
+      <h2 id="install-h">es-python on every machine you manage</h2>
+      <p>Use the tool you already manage servers with. Each machine reports to your dashboard by name.</p>
+    </div>
+    <ul class="list">
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/ansible-collection-es-python">ansible-collection-es-python</a></h3>
+        <p>Installs es-python on every host in your inventory with one API key.</p>
+        <ul class="meta" aria-label="Details"><li>Ansible</li><li>MIT</li></ul>
+        <ul class="links"><li><a href="https://github.com/EyalSec/ansible-collection-es-python">Repository</a></li></ul>
+      </li>
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/terraform-cloudinit-es-python">terraform-cloudinit-es-python</a></h3>
+        <p>Renders cloud-init user data that installs es-python at first boot on AWS, Azure, Google Cloud or any cloud-init platform.</p>
+        <ul class="meta" aria-label="Details"><li>Terraform</li><li>MIT</li></ul>
+        <ul class="links"><li><a href="https://github.com/EyalSec/terraform-cloudinit-es-python">Repository</a></li></ul>
+      </li>
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/helm-charts">helm-charts</a></h3>
+        <p>Runs a Python service on Kubernetes under es-python, each pod reporting as its own machine.</p>
+        <code class="cmd">helm repo add eyalsec https://eyalsec.github.io/helm-charts</code>
+        <ul class="meta" aria-label="Details"><li>Helm</li><li>MIT</li></ul>
+        <ul class="links"><li><a href="https://github.com/EyalSec/helm-charts">Repository</a></li><li><a href="https://eyalsec.github.io/helm-charts/">Chart repository</a></li></ul>
+      </li>
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/puppet-es_python">puppet-es_python</a></h3>
+        <p>The same install for your Puppet nodes.</p>
+        <ul class="meta" aria-label="Details"><li>Puppet</li><li>MIT</li></ul>
+        <ul class="links"><li><a href="https://github.com/EyalSec/puppet-es_python">Repository</a></li></ul>
+      </li>
+      <li class="item">
+        <h3><a href="https://github.com/EyalSec/chef-es-python">chef-es-python</a></h3>
+        <p>An <code>es_python</code> resource for Chef Infra.</p>
+        <ul class="meta" aria-label="Details"><li>Chef</li><li>MIT</li></ul>
+        <ul class="links"><li><a href="https://github.com/EyalSec/chef-es-python">Repository</a></li></ul>
       </li>
     </ul>
   </div>
