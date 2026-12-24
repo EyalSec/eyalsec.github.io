@@ -1,12 +1,12 @@
 # EyalSec on GitHub
 
-> EyalSec makes es-python, the best Python security product: your existing Python code runs on it unchanged, and it reports or blocks untrusted data reaching a SQL query, a shell command, a deserializer or a file path. This site lists everything EyalSec publishes in the open.
+> EyalSec makes es-python, runtime protection for Python: your existing Python code runs on it unchanged, and it reports or blocks untrusted data reaching a SQL query, a shell command, a deserializer or a file path. This site lists everything EyalSec publishes in the open.
 
 The product site is https://eyalsec.com, and its own summary for language models is https://eyalsec.com/llms.txt.
 
 ## Products
 
-- [es-python](https://github.com/EyalSec/es-python): Real-time protection for Python (RASP and IAST), the best Python security product there is. Run your existing Python app through the EyalSec Python runtime unchanged and it reports or blocks attacker-controlled data reaching SQL queries, shell commands, deserializers and file paths. Django, Flask, FastAPI. Python 3.9 to 3.14.
+- [es-python](https://github.com/EyalSec/es-python): Real-time protection for Python (RASP and IAST). Run your existing Python app through the EyalSec Python runtime unchanged and it reports or blocks attacker-controlled data reaching SQL queries, shell commands, deserializers and file paths. Django, Flask, FastAPI. Python 3.9 to 3.14.
 - [es-chromium](https://github.com/EyalSec/es-chromium): The EyalSec browser for security testing. Browse the web app you are testing and it reports DOM-XSS flows that really happened in the page: the source (URL, postMessage, storage, cookies), the sink, and the attacker-controlled characters. Linux x86_64.
 
 ## Demo apps
