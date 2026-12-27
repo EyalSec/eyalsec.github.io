@@ -48,6 +48,10 @@ still appears under "Newer repositories", straight from GitHub.
 support@eyalsec.com. A vulnerability in EyalSec goes to security@eyalsec.com,
 under our [disclosure policy](https://eyalsec.com/legal/vulnerability-disclosure).
 
+## Find EyalSec
+
+[Website](https://eyalsec.com) · [Python security guides](https://eyalsec.com/docs/python-security-guides) · [Live attack demo](https://vp.eyalsec.com) · [YouTube](https://www.youtube.com/@EyalSec) · [LinkedIn](https://www.linkedin.com/company/eyalsec/) · [X](https://x.com/eyalsec) · [Bluesky](https://bsky.app/profile/eyalsec.com) · [DEV](https://dev.to/eyalsec) · [Medium](https://medium.com/@eyalsec_team) · [HackerOne](https://hackerone.com/eyalsec) · [PyPI](https://pypi.org/project/es-python/)
+
 ## License
 
 MIT for the page and its code; see [LICENSE](LICENSE). The fonts in
